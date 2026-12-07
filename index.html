@@ -38,7 +38,7 @@
           --ink-soft: #55507a;
           --line: #e2dcf5;
           --accent: #65a30d;
-          --accent-ink: #ffffff;
+          --accent-ink: #16210a;
           --accent-2: #7c3aed;
           --accent-soft: rgba(101, 163, 13, 0.12);
           --gold: #b45309;
@@ -159,6 +159,12 @@
         section { padding: 56px 0; }
         .hero-badge { left: 10px; }
       }
+      /* Acessibilidade (WCAG 2.1 AA) */
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto !important; }
+      }
     </style>
   </head>
   <body>
@@ -166,16 +172,19 @@
       <div class="wrap nav">
         <a class="logo" href="#">Voo<span>Digital</span></a>
         <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-        <ul class="nav-links" id="navLinks">
+        <nav aria-label="Navegação principal">
+          <ul class="nav-links" id="navLinks">
           <li><a href="#beneficios">Benefícios</a></li>
           <li><a href="#modulos">Módulos</a></li>
           <li><a href="#depoimentos">Resultados</a></li>
           <li><a href="#preco">Investimento</a></li>
           <li><a href="#faq">Dúvidas</a></li>
-        </ul>
+          </ul>
+        </nav>
         <a class="btn btn-sm" href="#preco">Quero me inscrever</a>
       </div>
     </header>
+    <main>
 
     <section class="hero">
       <div class="wrap hero-grid">
@@ -359,6 +368,7 @@
       </div>
     </section>
 
+    </main>
     <footer>
       <div class="wrap">
         <span>© 2026 Método Voo Digital — Todos os direitos reservados.</span>
